@@ -1,0 +1,13 @@
+<div class="login-bg">
+  <div class="login-container shadow-lg">
+    <h2 class="mb-4 text-center text-primary fw-bold">Área do Administrador</h2>
+    <form (ngSubmit)="login()">
+      <div class="mb-3">
+        <label for="chave" class="form-label fw-semibold">Chave de acesso</label>
+        <input type="password" id="chave" [(ngModel)]="chave" name="chave" class="form-control rounded-pill px-3 py-2 border-0" required />
+      </div>
+      <div *ngIf="erro" class="text-danger mb-2 text-center">{{ erro }}</div>
+      <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">Entrar</button>
+    </form>
+  </div>
+</div>

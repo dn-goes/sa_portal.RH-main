@@ -1,0 +1,74 @@
+<section class="listar-curriculos">
+    <div *ngIf="isAdmin()">
+        <h2 class="mb-4 text-center text-primary fw-bold">Currículos cadastrados</h2>
+        <div *ngFor="let curriculo of curriculos">
+            <div class="card mb-3 shadow-sm border-0 rounded-4">
+                <div class="card-body bg-light rounded-4">
+                    <h5 class="card-title text-primary">Código do currículo: {{curriculo.id}}</h5>
+                    <h5 class="card-title fw-bold">Nome: {{curriculo.nome}}</h5>
+                    <h5 class="card-title">Idade: {{curriculo.idade}}</h5>
+                    <h5 class="card-title">Telefone: {{curriculo.telefone}}</h5>
+                    <h5 class="card-title">Email: {{curriculo.email}}</h5>
+                    <p class="card-text">Descrição: {{curriculo.descricao}}</p>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="curriculos.length === 0" class="text-muted text-center mt-4">Nenhum currículo cadastrado.</div>
+        <!-- Formulário de cadastro para o admin -->
+        <div class="cadastro-container p-4 rounded-4 shadow-lg bg-white mt-5 mx-auto" style="max-width: 500px;">
+            <h3 class="mb-4 text-center text-primary fw-bold">Cadastrar novo Currículo</h3>
+            <form #form="ngForm" (ngSubmit)="onSubmit()" novalidate>
+                <div class="mb-3">
+                    <label for="nome" class="form-label fw-semibold">Nome</label>
+                    <input type="text" id="nome" name="nome" [(ngModel)]="curriculo.nome" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="idade" class="form-label fw-semibold">Idade</label>
+                    <input type="number" id="idade" name="idade" [(ngModel)]="curriculo.idade" class="form-control rounded-pill px-3 py-2 border-0" min="16" required />
+                </div>
+                <div class="mb-3">
+                    <label for="telefone" class="form-label fw-semibold">Telefone</label>
+                    <input type="text" id="telefone" name="telefone" [(ngModel)]="curriculo.telefone" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <input type="email" id="email" name="email" [(ngModel)]="curriculo.email" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea id="descricao" name="descricao" [(ngModel)]="curriculo.descricao" class="form-control rounded-4 px-3 py-2 border-0" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+    <!-- Para usuário comum, só mostra o formulário -->
+    <div *ngIf="!isAdmin()">
+        <div class="cadastro-container p-4 rounded-4 shadow-lg bg-white mt-5 mx-auto" style="max-width: 500px;">
+            <h3 class="mb-4 text-center text-primary fw-bold">Cadastre seu Currículo</h3>
+            <form #form="ngForm" (ngSubmit)="onSubmit()" novalidate>
+                <div class="mb-3">
+                    <label for="nome" class="form-label fw-semibold">Nome</label>
+                    <input type="text" id="nome" name="nome" [(ngModel)]="curriculo.nome" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="idade" class="form-label fw-semibold">Idade</label>
+                    <input type="number" id="idade" name="idade" [(ngModel)]="curriculo.idade" class="form-control rounded-pill px-3 py-2 border-0" min="16" required />
+                </div>
+                <div class="mb-3">
+                    <label for="telefone" class="form-label fw-semibold">Telefone</label>
+                    <input type="text" id="telefone" name="telefone" [(ngModel)]="curriculo.telefone" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label fw-semibold">Email</label>
+                    <input type="email" id="email" name="email" [(ngModel)]="curriculo.email" class="form-control rounded-pill px-3 py-2 border-0" required />
+                </div>
+                <div class="mb-3">
+                    <label for="descricao" class="form-label fw-semibold">Descrição</label>
+                    <textarea id="descricao" name="descricao" [(ngModel)]="curriculo.descricao" class="form-control rounded-4 px-3 py-2 border-0" rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 rounded-pill py-2 fw-semibold">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+</section>

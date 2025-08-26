@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <a href="/" class="logo">Currículos e Vagas</a>
+  <div class="nav-items">
+    <ng-container *ngIf="!isAdmin && !isUser">
+      <a routerLink="/login-admin" class="btn btn-primary me-2 rounded-pill px-4 py-2 shadow-sm">
+        <i class="bi bi-person-lock"></i> Admin
+      </a>
+      <a routerLink="/login-usuario" class="btn btn-success rounded-pill px-4 py-2 shadow-sm">
+        <i class="bi bi-person"></i> Usuário
+      </a>
+    </ng-container>
+    <ng-container *ngIf="isAdmin">
+      <a routerLink="/painel-curriculos" class="nav-link">Ver Currículos</a>
+      <a routerLink="/painel-vagas" class="nav-link">Cadastrar Vaga</a>
+      <a (click)="logout()" class="btn btn-outline-danger ms-2 rounded-pill px-4 py-2 shadow-sm">Sair</a>
+    </ng-container>
+    <ng-container *ngIf="isUser">
+      <a routerLink="/curriculos" class="nav-link">Cadastrar Currículo</a>
+      <a routerLink="/vagas" class="nav-link">Ver Vagas</a>
+      <a (click)="logout()" class="btn btn-outline-danger ms-2 rounded-pill px-4 py-2 shadow-sm">Sair</a>
+    </ng-container>
+  </div>
+</nav>
